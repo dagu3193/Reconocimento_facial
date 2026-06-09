@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clasificador Facial en Tiempo Real | FaceMesh & ML5</title>
+    <meta name="description" content="Aplicación interactiva de clasificación de imágenes y detección facial utilizando p5.js, ml5.js y FaceMesh en tiempo real." />
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <script src="ml5_1.2.1.min.js"></script>
+    <script>
+      console.log("ml5 version:", ml5.version);
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.3/lib/p5.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="styles.css" />
+    <script src="index.js"></script>
+    <link rel="icon" type="image/png" href="icon.png" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="logo-area">
+        <img src="icon.png" alt="Logo" class="app-logo" id="app-logo-id" />
+        <h1>Clasificador Facial</h1>
+      </div>
+      <p class="subtitle">Entrena una red neuronal en tiempo real usando los puntos clave de tu rostro.</p>
+    </header>
+
+    <main id="container">
+      <section class="canvas-section">
+        <div id="canvas" class="canvas-wrapper"></div>
+      </section>
+      
+      <section class="tools-section">
+        <div class="tools-header">
+          <h2>Panel de Control</h2>
+          <p>Escribe una etiqueta, añade muestras de tu rostro y haz clic en entrenar.</p>
+        </div>
+        <div id="tools" class="tools-container"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Desarrollado con p5.js & ml5.js FaceMesh</p>
+    </footer>
+  </body>
+</html>

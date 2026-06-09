@@ -1,0 +1,249 @@
+/* Design System & Core Styles */
+:root {
+  --bg-color: #0b0f19;
+  --panel-bg: #161d30;
+  --panel-border: rgba(255, 255, 255, 0.08);
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --color-primary: #3b82f6; /* Blue */
+  --color-primary-hover: #2563eb;
+  --color-accent: #f43f5e; /* Rose / Orange */
+  --color-accent-hover: #e11d48;
+  --color-success: #10b981; /* Emerald */
+  --color-success-hover: #059669;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --font-main: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body, html {
+  font-family: var(--font-main);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  line-height: 1.5;
+}
+
+/* Header styling */
+.app-header {
+  width: 100%;
+  max-width: 900px;
+  text-align: center;
+  padding: 40px 20px 20px;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 8px;
+}
+
+.app-logo {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.5));
+}
+
+.app-header h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 50%, #1d4ed8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.025em;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  font-weight: 300;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Main Container Layout */
+#container {
+  width: 100%;
+  max-width: 1000px;
+  padding: 0 20px 40px;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  #container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Canvas Section */
+.canvas-section {
+  display: flex;
+  justify-content: center;
+}
+
+.canvas-wrapper {
+  background-color: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s ease;
+}
+
+.canvas-wrapper:hover {
+  border-color: rgba(59, 130, 246, 0.25);
+}
+
+.canvas-wrapper canvas {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  max-width: 640px;
+  border-radius: 12px;
+  box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+}
+
+/* Tools/Controls Section */
+.tools-section {
+  background-color: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.tools-header h2 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #fff;
+}
+
+.tools-header p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 300;
+}
+
+/* Tools Container Elements (Inputs and Buttons) */
+.tools-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Style for inputs created via p5 */
+#input-label {
+  width: 100%;
+  padding: 12px 16px;
+  background-color: rgba(11, 15, 25, 0.6);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  color: var(--text-primary);
+  font-family: var(--font-main);
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+#input-label:focus {
+  border-color: var(--color-primary);
+  background-color: rgba(11, 15, 25, 0.9);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* Button styles styling both generic p5 buttons and IDs */
+.tools-container button {
+  width: 100%;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  font-family: var(--font-main);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+/* Specific buttons styling */
+#btn-add-sample {
+  background-color: var(--color-primary);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+}
+
+#btn-add-sample:hover {
+  background-color: var(--color-primary-hover);
+  transform: translateY(-1px);
+}
+
+#btn-add-sample:active {
+  transform: translateY(1px);
+}
+
+#btn-train {
+  background-color: var(--color-accent);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(244, 63, 94, 0.25);
+  margin-top: 10px;
+}
+
+#btn-train:hover {
+  background-color: var(--color-accent-hover);
+  transform: translateY(-1px);
+}
+
+#btn-train:active {
+  transform: translateY(1px);
+}
+
+#btn-save {
+  background-color: var(--color-success);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+}
+
+#btn-save:hover {
+  background-color: var(--color-success-hover);
+  transform: translateY(-1px);
+}
+
+#btn-save:active {
+  transform: translateY(1px);
+}
+
+/* Footer Styling */
+.app-footer {
+  width: 100%;
+  text-align: center;
+  padding: 20px;
+  border-top: 1px solid var(--panel-border);
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.3);
+}
